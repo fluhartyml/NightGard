@@ -6,6 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		C0B991082E96C92B00C5B367 /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0B991072E96C92B00C5B367 /* User.swift */; };
+		C0B9910A2E96C94700C5B367 /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0B991092E96C94700C5B367 /* Session.swift */; };
+		C0B9910C2E96C95C00C5B367 /* MessageArea.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0B9910B2E96C95C00C5B367 /* MessageArea.swift */; };
+		C0B9910E2E96C97900C5B367 /* Message.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0B9910D2E96C97900C5B367 /* Message.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		C0B990EB2E96C56000C5B367 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +34,10 @@
 		C0B990DB2E96C55E00C5B367 /* NightGard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NightGard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0B990EA2E96C56000C5B367 /* NightGardTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NightGardTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0B990F42E96C56000C5B367 /* NightGardUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NightGardUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C0B991072E96C92B00C5B367 /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
+		C0B991092E96C94700C5B367 /* Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
+		C0B9910B2E96C95C00C5B367 /* MessageArea.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageArea.swift; sourceTree = "<group>"; };
+		C0B9910D2E96C97900C5B367 /* Message.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Message.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -76,6 +87,7 @@
 			isa = PBXGroup;
 			children = (
 				C0B990DD2E96C55E00C5B367 /* NightGard */,
+				C0B991172E96CE8600C5B367 /* Models */,
 				C0B990ED2E96C56000C5B367 /* NightGardTests */,
 				C0B990F72E96C56000C5B367 /* NightGardUITests */,
 				C0B990DC2E96C55E00C5B367 /* Products */,
@@ -90,6 +102,17 @@
 				C0B990F42E96C56000C5B367 /* NightGardUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		C0B991172E96CE8600C5B367 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				C0B9910D2E96C97900C5B367 /* Message.swift */,
+				C0B9910B2E96C95C00C5B367 /* MessageArea.swift */,
+				C0B991092E96C94700C5B367 /* Session.swift */,
+				C0B991072E96C92B00C5B367 /* User.swift */,
+			);
+			path = Models;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -236,6 +259,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C0B9910C2E96C95C00C5B367 /* MessageArea.swift in Sources */,
+				C0B9910A2E96C94700C5B367 /* Session.swift in Sources */,
+				C0B991082E96C92B00C5B367 /* User.swift in Sources */,
+				C0B9910E2E96C97900C5B367 /* Message.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

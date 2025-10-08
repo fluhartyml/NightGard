@@ -2,7 +2,7 @@
 //  ContentView.swift
 //  NightGard
 //
-//  Created by Michael Fluharty on 10/8/25.
+//  Sysop Console - Main Dashboard
 //
 
 import SwiftUI
@@ -10,50 +10,81 @@ import SwiftData
 
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
-
+    @Query private var users: [User]
+    
+    @State private var serverRunning = false
+    
     var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
+        VStack(spacing: 20) {
+            Text("NightGard BBS")
+                .font(.system(size: 48, weight: .bold, design: .monospaced))
+                .foregroundStyle(.green)
+            
+            Text("Sysop Console - TEST MODE")
+                .font(.title2)
+                .foregroundStyle(.secondary)
+            
+            Spacer()
+            
+            GroupBox("Users") {
+                if users.isEmpty {
+                    Text("No users yet")
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, minHeight: 100)
+                } else {
+                    List(users, id: \.username) { user in
+                        VStack(alignment: .leading) {
+                            Text(user.username)
+                                .font(.headline)
+                            Text("Security Level: \(user.securityLevel)")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 }
-                .onDelete(perform: deleteItems)
             }
-            .navigationSplitViewColumnWidth(min: 180, ideal: 200)
-            .toolbar {
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
-                }
+            
+            Spacer()
+            
+            Button("Add Test User") {
+                addTestUser()
             }
-        } detail: {
-            Text("Select an item")
+            .buttonStyle(.borderedProminent)
         }
+        .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .onAppear(perform: seedDataIfNeeded)
     }
-
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
-        }
+    
+    func addTestUser() {
+        let newUser = User(
+            username: "TestUser\(users.count + 1)",
+            passwordHash: "test",
+            securityLevel: 10
+        )
+        modelContext.insert(newUser)
+        try? modelContext.save()
     }
-
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
-            }
-        }
+    
+    func seedDataIfNeeded() {
+        guard users.isEmpty else { return }
+        
+        print("📦 Seeding initial user data...")
+        
+        let sysop = User(
+            username: "Sysop",
+            passwordHash: "changeme",
+            securityLevel: 255
+        )
+        sysop.realName = "System Operator"
+        modelContext.insert(sysop)
+        
+        try? modelContext.save()
+        print("✅ Sysop user created")
     }
 }
 
 #Preview {
     ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
+        .modelContainer(for: [User.self], inMemory: true)
 }
