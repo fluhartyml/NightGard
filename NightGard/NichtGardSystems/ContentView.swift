@@ -90,71 +90,104 @@ struct ContentView: View {
     }
     
     private var defaultWaitingScreen: some View {
-        ZStack {
-            // Black CRT screen background
-            Color.black
-            
-            VStack(spacing: 0) {
-                Spacer()
-                
-                // Constrained terminal window
-                VStack(spacing: 30) {
-                    // Phone icon
-                    Image(systemName: "phone.connection")
-                        .font(.system(size: 60))
-                        .foregroundColor(matrixGreen)
-                        .symbolEffect(.pulse)
-                    
-                    // Main title
-                    Text("[ WAITING FOR CALLER ]")
-                        .font(.system(size: 32, weight: .bold, design: .monospaced))
-                        .foregroundColor(matrixGreen)
-                    
-                    // Status message
-                    Text(">> NO ACTIVE CONNECTIONS <<")
-                        .font(.system(size: 14, design: .monospaced))
-                        .foregroundColor(matrixGreen.opacity(0.7))
-                        .padding(.bottom, 20)
-                    
-                    // Time and Uptime display
-                    HStack(spacing: 40) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("SYSTEM TIME:")
-                                .font(.system(size: 12, weight: .bold, design: .monospaced))
-                                .foregroundColor(matrixGreen.opacity(0.8))
-                            Text(formatTime(currentTime))
-                                .font(.system(size: 20, weight: .bold, design: .monospaced))
-                                .foregroundColor(matrixGreen)
-                        }
-                        
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("UPTIME:")
-                                .font(.system(size: 12, weight: .bold, design: .monospaced))
-                                .foregroundColor(matrixGreen.opacity(0.8))
-                            Text(formatUptime(uptime))
-                                .font(.system(size: 20, weight: .bold, design: .monospaced))
-                                .foregroundColor(matrixGreen)
-                        }
+        HStack(spacing: 0) {
+            // Left caution stripe
+            GeometryReader { geometry in
+                VStack(spacing: 0) {
+                    ForEach(0..<Int(geometry.size.height / 80) + 1, id: \.self) { _ in
+                        Rectangle()
+                            .fill(cautionYellow)
+                            .frame(width: 8, height: 40)
+                        Rectangle()
+                            .fill(cautionRed)
+                            .frame(width: 8, height: 40)
                     }
-                    .padding(.bottom, 20)
-                    
-                    // Login button
-                    Button("[ LOCAL LOGIN ]") {
-                        // Handle local login
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .tint(matrixGreen)
-                    .foregroundColor(.black)
-                    .font(.system(size: 14, weight: .bold, design: .monospaced))
-                    .controlSize(.large)
                 }
-                .frame(maxWidth: 600)
-                .padding(.horizontal, 40)
-                
-                Spacer()
             }
+            .frame(width: 8)
+            
+            // Main content area
+            ZStack {
+                // Black CRT screen background
+                Color.black
+                
+                VStack(spacing: 0) {
+                    Spacer()
+                    
+                    // Constrained terminal window
+                    VStack(spacing: 30) {
+                        // Phone icon
+                        Image(systemName: "phone.connection")
+                            .font(.system(size: 60))
+                            .foregroundColor(matrixGreen)
+                            .symbolEffect(.pulse)
+                        
+                        // Main title
+                        Text("[ WAITING FOR CALLER ]")
+                            .font(.system(size: 32, weight: .bold, design: .monospaced))
+                            .foregroundColor(matrixGreen)
+                        
+                        // Status message
+                        Text(">> NO ACTIVE CONNECTIONS <<")
+                            .font(.system(size: 14, design: .monospaced))
+                            .foregroundColor(matrixGreen.opacity(0.7))
+                            .padding(.bottom, 20)
+                        
+                        // Time and Uptime display
+                        HStack(spacing: 40) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("SYSTEM TIME:")
+                                    .font(.system(size: 12, weight: .bold, design: .monospaced))
+                                    .foregroundColor(matrixGreen.opacity(0.8))
+                                Text(formatTime(currentTime))
+                                    .font(.system(size: 20, weight: .bold, design: .monospaced))
+                                    .foregroundColor(matrixGreen)
+                            }
+                            
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("UPTIME:")
+                                    .font(.system(size: 12, weight: .bold, design: .monospaced))
+                                    .foregroundColor(matrixGreen.opacity(0.8))
+                                Text(formatUptime(uptime))
+                                    .font(.system(size: 20, weight: .bold, design: .monospaced))
+                                    .foregroundColor(matrixGreen)
+                            }
+                        }
+                        .padding(.bottom, 20)
+                        
+                        // Login button
+                        Button("[ LOCAL LOGIN ]") {
+                            // Handle local login
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(matrixGreen)
+                        .foregroundColor(.black)
+                        .font(.system(size: 14, weight: .bold, design: .monospaced))
+                        .controlSize(.large)
+                    }
+                    .frame(maxWidth: 600)
+                    .padding(.horizontal, 40)
+                    
+                    Spacer()
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            
+            // Right caution stripe
+            GeometryReader { geometry in
+                VStack(spacing: 0) {
+                    ForEach(0..<Int(geometry.size.height / 80) + 1, id: \.self) { _ in
+                        Rectangle()
+                            .fill(cautionRed)
+                            .frame(width: 8, height: 40)
+                        Rectangle()
+                            .fill(cautionYellow)
+                            .frame(width: 8, height: 40)
+                    }
+                }
+            }
+            .frame(width: 8)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
     
     private func formatTime(_ date: Date) -> String {
