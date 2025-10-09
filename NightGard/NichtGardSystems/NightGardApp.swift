@@ -2,7 +2,7 @@
 //  NightGardApp.swift
 //  NightGard
 //
-//  System Bulletins and Announcements
+//  Main application entry point with window configuration
 //
 
 import SwiftUI
@@ -43,5 +43,10 @@ struct NightGardApp: App {
             ContentView()
         }
         .modelContainer(sharedModelContainer)
+        .defaultSize(width: 320, height: 240)
+        .windowResizability(.contentSize)
+        .commands {
+            CommandGroup(replacing: .newItem) { }
+        }
     }
 }

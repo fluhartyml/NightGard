@@ -10,6 +10,13 @@ import SwiftUI
 struct ContentView: View {
     @State private var sheetsExpanded = true
     @State private var selectedContent: ContentType? = nil
+    @State private var currentTime = Date()
+    @State private var uptime: TimeInterval = 0
+    
+    // Matrix green color
+    private let matrixGreen = Color(red: 0, green: 1, blue: 0.4)
+    private let cautionYellow = Color(red: 1, green: 0.9, blue: 0)
+    private let cautionRed = Color(red: 1, green: 0, blue: 0)
     
     enum ContentType {
         case editUser
@@ -63,6 +70,12 @@ struct ContentView: View {
         }
         .background(Color(nsColor: .windowBackgroundColor))
         .animation(.easeInOut(duration: 0.3), value: sheetsExpanded)
+        .onAppear {
+            Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
+                currentTime = Date()
+                uptime += 1
+            }
+        }
     }
     
     // MARK: - Main Content Area
@@ -77,29 +90,84 @@ struct ContentView: View {
     }
     
     private var defaultWaitingScreen: some View {
-        VStack(spacing: 20) {
-            Image(systemName: "phone.connection")
-                .font(.system(size: 60))
-                .foregroundColor(.secondary)
+        ZStack {
+            // Black CRT screen background
+            Color.black
             
-            Text("Waiting For Caller")
-                .font(.title)
-                .fontWeight(.semibold)
-            
-            Text("No active connections")
-                .font(.subheadline)
-                .foregroundColor(.secondary)
-            
-            Divider()
-                .frame(width: 200)
-                .padding(.vertical)
-            
-            Button("Local Login") {
-                // Handle local login
+            VStack(spacing: 0) {
+                Spacer()
+                
+                // Constrained terminal window
+                VStack(spacing: 30) {
+                    // Phone icon
+                    Image(systemName: "phone.connection")
+                        .font(.system(size: 60))
+                        .foregroundColor(matrixGreen)
+                        .symbolEffect(.pulse)
+                    
+                    // Main title
+                    Text("[ WAITING FOR CALLER ]")
+                        .font(.system(size: 32, weight: .bold, design: .monospaced))
+                        .foregroundColor(matrixGreen)
+                    
+                    // Status message
+                    Text(">> NO ACTIVE CONNECTIONS <<")
+                        .font(.system(size: 14, design: .monospaced))
+                        .foregroundColor(matrixGreen.opacity(0.7))
+                        .padding(.bottom, 20)
+                    
+                    // Time and Uptime display
+                    HStack(spacing: 40) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("SYSTEM TIME:")
+                                .font(.system(size: 12, weight: .bold, design: .monospaced))
+                                .foregroundColor(matrixGreen.opacity(0.8))
+                            Text(formatTime(currentTime))
+                                .font(.system(size: 20, weight: .bold, design: .monospaced))
+                                .foregroundColor(matrixGreen)
+                        }
+                        
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("UPTIME:")
+                                .font(.system(size: 12, weight: .bold, design: .monospaced))
+                                .foregroundColor(matrixGreen.opacity(0.8))
+                            Text(formatUptime(uptime))
+                                .font(.system(size: 20, weight: .bold, design: .monospaced))
+                                .foregroundColor(matrixGreen)
+                        }
+                    }
+                    .padding(.bottom, 20)
+                    
+                    // Login button
+                    Button("[ LOCAL LOGIN ]") {
+                        // Handle local login
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(matrixGreen)
+                    .foregroundColor(.black)
+                    .font(.system(size: 14, weight: .bold, design: .monospaced))
+                    .controlSize(.large)
+                }
+                .frame(maxWidth: 600)
+                .padding(.horizontal, 40)
+                
+                Spacer()
             }
-            .buttonStyle(.borderedProminent)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+    
+    private func formatTime(_ date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "HH:mm:ss"
+        return formatter.string(from: date)
+    }
+    
+    private func formatUptime(_ seconds: TimeInterval) -> String {
+        let hours = Int(seconds) / 3600
+        let minutes = (Int(seconds) % 3600) / 60
+        let secs = Int(seconds) % 60
+        return String(format: "%02d:%02d:%02d", hours, minutes, secs)
     }
     
     @ViewBuilder
@@ -233,6 +301,9 @@ struct SheetSection<Content: View>: View {
     let color: Color
     @ViewBuilder let content: Content
     
+    // Matrix green for sheets
+    private let matrixGreen = Color(red: 0, green: 1, blue: 0.4)
+    
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
@@ -242,7 +313,7 @@ struct SheetSection<Content: View>: View {
                 
                 Text(title)
                     .font(.headline)
-                    .foregroundColor(.primary)
+                    .foregroundColor(matrixGreen)
             }
             .padding(.horizontal, 16)
             .padding(.top, 8)
@@ -258,15 +329,19 @@ struct SheetButton: View {
     let title: String
     let action: () -> Void
     
+    // Matrix green for sheets
+    private let matrixGreen = Color(red: 0, green: 1, blue: 0.4)
+    
     var body: some View {
         Button(action: action) {
             HStack {
                 Text(title)
                     .font(.system(size: 13))
+                    .foregroundColor(matrixGreen.opacity(0.8))
                 Spacer()
                 Image(systemName: "chevron.right")
                     .font(.system(size: 10))
-                    .foregroundColor(.secondary)
+                    .foregroundColor(matrixGreen.opacity(0.6))
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
@@ -275,7 +350,7 @@ struct SheetButton: View {
         .buttonStyle(.plain)
         .background(
             RoundedRectangle(cornerRadius: 6)
-                .fill(Color(nsColor: .controlBackgroundColor))
+                .fill(Color.black.opacity(0.3))
         )
         .onHover { hovering in
             if hovering {
@@ -316,5 +391,5 @@ struct IconButton: View {
 
 #Preview {
     ContentView()
-        .frame(width: 900, height: 600)
+        .frame(width: 320, height: 240)
 }
