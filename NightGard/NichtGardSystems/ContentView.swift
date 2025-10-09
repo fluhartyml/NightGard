@@ -2,135 +2,257 @@
 //  ContentView.swift
 //  NightGard
 //
-//  Main Sysop Console and Waiting For Caller Screen
+//  Main Sysop Console with dynamic content display and collapsible sheet navigation
 //
 
 import SwiftUI
-import SwiftData
 
 struct ContentView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query private var users: [User]
+    @State private var sheetsExpanded = true
+    @State private var selectedContent: ContentType? = nil
     
-    @State private var boardName = "NightGard"
-    @State private var systemStatus = "Waiting For Caller"
-    @State private var currentTab = "User"
+    enum ContentType {
+        case editUser
+        case newUser
+        case viewAllUsers
+        case viewSysopLogs
+        case manageBulletins
+    }
+    
+    enum SheetCategory: String, CaseIterable {
+        case user = "User"
+        case allUsers = "All Users"
+        case system = "System"
+        case content = "Content"
+        
+        var icon: String {
+            switch self {
+            case .user: return "person.circle.fill"
+            case .allUsers: return "person.3.fill"
+            case .system: return "chart.bar.fill"
+            case .content: return "doc.text.fill"
+            }
+        }
+        
+        var color: Color {
+            switch self {
+            case .user: return .blue
+            case .allUsers: return .green
+            case .system: return .orange
+            case .content: return .purple
+            }
+        }
+    }
     
     var body: some View {
         HStack(spacing: 0) {
-            // Main console area
-            VStack {
-                VStack(spacing: 8) {
-                    Text(boardName)
-                        .font(.system(size: 48, weight: .bold, design: .monospaced))
-                        .foregroundColor(.green)
-                    
-                    Text("Sysop Console")
-                        .font(.system(size: 20, design: .monospaced))
-                        .foregroundColor(.green.opacity(0.7))
-                    
-                    Text(systemStatus)
-                        .font(.system(size: 16, design: .monospaced))
-                        .foregroundColor(.yellow)
-                        .padding(.top, 4)
-                }
-                .padding(.top, 40)
-                
-                Spacer()
-                
-                Button(action: {
-                    localLogin()
-                }) {
-                    Text("Local Login")
-                        .font(.system(size: 24, weight: .bold, design: .monospaced))
-                        .foregroundColor(.black)
-                        .frame(width: 300, height: 80)
-                        .background(Color.green)
-                        .cornerRadius(8)
-                }
-                
-                Spacer()
-            }
-            .frame(maxWidth: .infinity)
-            .background(Color.black)
+            // Main Content Area
+            mainContentArea
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             
-            // Tabbed sheets sidebar
-            VStack(alignment: .leading, spacing: 0) {
-                Text(currentTab)
-                    .font(.headline)
-                    .padding()
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.gray.opacity(0.2))
-                
-                // Tab buttons
-                HStack(spacing: 0) {
-                    TabButton(title: "User", isSelected: currentTab == "User") {
-                        currentTab = "User"
-                    }
-                    TabButton(title: "All Users", isSelected: currentTab == "All Users") {
-                        currentTab = "All Users"
-                    }
-                    TabButton(title: "System", isSelected: currentTab == "System") {
-                        currentTab = "System"
-                    }
-                    TabButton(title: "Content", isSelected: currentTab == "Content") {
-                        currentTab = "Content"
-                    }
-                }
-                
-                Divider()
-                
-                // Sheet content based on selected tab
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 8) {
-                        switch currentTab {
-                        case "User":
-                            UserSheet()
-                        case "All Users":
-                            UsersSheet()
-                        case "System":
-                            SystemSheet()
-                        case "Content":
-                            ContentSheet()
-                        default:
-                            EmptyView()
-                        }
-                    }
-                    .padding()
-                }
-                
-                Spacer()
+            // Right Side - Sheets or Icons
+            if sheetsExpanded {
+                expandedSheetsView
+                    .frame(width: 280)
+                    .transition(.move(edge: .trailing).combined(with: .opacity))
+            } else {
+                collapsedIconsView
+                    .frame(width: 60)
+                    .transition(.move(edge: .trailing).combined(with: .opacity))
             }
-            .frame(width: 250)
-            .background(Color.gray.opacity(0.1))
+        }
+        .background(Color(nsColor: .windowBackgroundColor))
+        .animation(.easeInOut(duration: 0.3), value: sheetsExpanded)
+    }
+    
+    // MARK: - Main Content Area
+    
+    @ViewBuilder
+    private var mainContentArea: some View {
+        if let content = selectedContent {
+            displayContent(for: content)
+        } else {
+            defaultWaitingScreen
         }
     }
     
-    private func localLogin() {
-        systemStatus = "OFFLINE - Local Login"
+    private var defaultWaitingScreen: some View {
+        VStack(spacing: 20) {
+            Image(systemName: "phone.connection")
+                .font(.system(size: 60))
+                .foregroundColor(.secondary)
+            
+            Text("Waiting For Caller")
+                .font(.title)
+                .fontWeight(.semibold)
+            
+            Text("No active connections")
+                .font(.subheadline)
+                .foregroundColor(.secondary)
+            
+            Divider()
+                .frame(width: 200)
+                .padding(.vertical)
+            
+            Button("Local Login") {
+                // Handle local login
+            }
+            .buttonStyle(.borderedProminent)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+    
+    @ViewBuilder
+    private func displayContent(for type: ContentType) -> some View {
+        switch type {
+        case .editUser:
+            EditUserView()
+        case .newUser:
+            NewUserView()
+        case .viewAllUsers:
+            UserDirectoryView()
+        case .viewSysopLogs:
+            SysopLogsView()
+        case .manageBulletins:
+            BulletinsView()
+        }
+    }
+    
+    // MARK: - Expanded Sheets View
+    
+    private var expandedSheetsView: some View {
+        VStack(spacing: 0) {
+            // User Sheet
+            SheetSection(
+                title: "User",
+                icon: SheetCategory.user.icon,
+                color: SheetCategory.user.color
+            ) {
+                SheetButton(title: "Edit User Info") {
+                    selectContent(.editUser)
+                }
+                SheetButton(title: "New User") {
+                    selectContent(.newUser)
+                }
+            }
+            
+            Divider()
+            
+            // All Users Sheet
+            SheetSection(
+                title: "All Users",
+                icon: SheetCategory.allUsers.icon,
+                color: SheetCategory.allUsers.color
+            ) {
+                SheetButton(title: "View User Directory") {
+                    selectContent(.viewAllUsers)
+                }
+            }
+            
+            Divider()
+            
+            // System Sheet
+            SheetSection(
+                title: "System",
+                icon: SheetCategory.system.icon,
+                color: SheetCategory.system.color
+            ) {
+                SheetButton(title: "View Sysop Logs") {
+                    selectContent(.viewSysopLogs)
+                }
+            }
+            
+            Divider()
+            
+            // Content Sheet
+            SheetSection(
+                title: "Content",
+                icon: SheetCategory.content.icon,
+                color: SheetCategory.content.color
+            ) {
+                SheetButton(title: "Manage Bulletins") {
+                    selectContent(.manageBulletins)
+                }
+            }
+            
+            Spacer()
+        }
+        .padding(.vertical, 12)
+        .background(Color(nsColor: .controlBackgroundColor))
+    }
+    
+    // MARK: - Collapsed Icons View
+    
+    private var collapsedIconsView: some View {
+        VStack(spacing: 20) {
+            ForEach(SheetCategory.allCases, id: \.self) { category in
+                IconButton(
+                    category: category,
+                    isActive: isActiveCategory(category)
+                ) {
+                    withAnimation {
+                        sheetsExpanded = true
+                    }
+                }
+            }
+            
+            Spacer()
+        }
+        .padding(.vertical, 20)
+        .background(Color(nsColor: .controlBackgroundColor))
+    }
+    
+    private func isActiveCategory(_ category: SheetCategory) -> Bool {
+        guard let content = selectedContent else { return false }
+        
+        switch category {
+        case .user:
+            return content == .editUser || content == .newUser
+        case .allUsers:
+            return content == .viewAllUsers
+        case .system:
+            return content == .viewSysopLogs
+        case .content:
+            return content == .manageBulletins
+        }
+    }
+    
+    private func selectContent(_ content: ContentType) {
+        selectedContent = content
+        withAnimation {
+            sheetsExpanded = false
+        }
     }
 }
 
-// MARK: - Tab Button Component
+// MARK: - Supporting Views
 
-struct TabButton: View {
+struct SheetSection<Content: View>: View {
     let title: String
-    let isSelected: Bool
-    let action: () -> Void
+    let icon: String
+    let color: Color
+    @ViewBuilder let content: Content
     
     var body: some View {
-        Button(action: action) {
-            Text(title)
-                .font(.caption)
-                .padding(.vertical, 8)
-                .frame(maxWidth: .infinity)
-                .background(isSelected ? Color.blue.opacity(0.3) : Color.clear)
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Image(systemName: icon)
+                    .foregroundColor(color)
+                    .font(.system(size: 16))
+                
+                Text(title)
+                    .font(.headline)
+                    .foregroundColor(.primary)
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 8)
+            
+            content
+                .padding(.horizontal, 12)
+                .padding(.bottom, 8)
         }
-        .buttonStyle(.plain)
     }
 }
-
-// MARK: - Sheet Button Component
 
 struct SheetButton: View {
     let title: String
@@ -140,19 +262,59 @@ struct SheetButton: View {
         Button(action: action) {
             HStack {
                 Text(title)
-                    .font(.system(.body, design: .monospaced))
+                    .font(.system(size: 13))
                 Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 10))
+                    .foregroundColor(.secondary)
             }
-            .padding(.vertical, 6)
-            .padding(.horizontal, 8)
-            .background(Color.gray.opacity(0.1))
-            .cornerRadius(4)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .background(
+            RoundedRectangle(cornerRadius: 6)
+                .fill(Color(nsColor: .controlBackgroundColor))
+        )
+        .onHover { hovering in
+            if hovering {
+                NSCursor.pointingHand.push()
+            } else {
+                NSCursor.pop()
+            }
+        }
+    }
+}
+
+struct IconButton: View {
+    let category: ContentView.SheetCategory
+    let isActive: Bool
+    let action: () -> Void
+    
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: category.icon)
+                .font(.system(size: 24))
+                .foregroundColor(isActive ? category.color : .secondary)
+                .frame(width: 40, height: 40)
+                .background(
+                    RoundedRectangle(cornerRadius: 8)
+                        .fill(isActive ? category.color.opacity(0.15) : Color.clear)
+                )
+        }
+        .buttonStyle(.plain)
+        .onHover { hovering in
+            if hovering {
+                NSCursor.pointingHand.push()
+            } else {
+                NSCursor.pop()
+            }
+        }
     }
 }
 
 #Preview {
     ContentView()
-        .modelContainer(for: [User.self, Message.self, FileArea.self, NightGardFile.self, NightGardBulletin.self, NightGardMenu.self, NightGardMenuItem.self])
+        .frame(width: 900, height: 600)
 }
