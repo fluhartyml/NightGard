@@ -2,7 +2,7 @@
 //  NightGardApp.swift
 //  NightGard
 //
-//  Sysop Console Application
+//  System Bulletins and Announcements
 //
 
 import SwiftUI
@@ -10,18 +10,22 @@ import SwiftData
 
 @main
 struct NightGardApp: App {
-    let sharedModelContainer: ModelContainer
     
     init() {
         let schema = Schema([
-            User.self
+            Message.self,
+            FileArea.self,
+            NightGardFile.self,
+            NightGardBulletin.self,
+            NightGardMenu.self,
+            NightGardMenuItem.self
         ])
         
         let modelConfiguration = ModelConfiguration(
             schema: schema,
             isStoredInMemoryOnly: false
         )
-
+        
         do {
             sharedModelContainer = try ModelContainer(
                 for: schema,
@@ -31,7 +35,9 @@ struct NightGardApp: App {
             fatalError("Could not create ModelContainer: \(error)")
         }
     }
-
+    
+    var sharedModelContainer: ModelContainer
+    
     var body: some Scene {
         WindowGroup {
             ContentView()
