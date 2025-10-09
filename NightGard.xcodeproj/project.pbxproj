@@ -9,6 +9,9 @@
 /* Begin PBXBuildFile section */
 		C017707B2E9801CA00F1A5AB /* NewUser.swift in Sources */ = {isa = PBXBuildFile; fileRef = C017707A2E9801BC00F1A5AB /* NewUser.swift */; };
 		C017707D2E98023700F1A5AB /* UserDirectory.swift in Sources */ = {isa = PBXBuildFile; fileRef = C017707C2E98022C00F1A5AB /* UserDirectory.swift */; };
+		C017709D2E980FC900F1A5AB /* EmailVerification.swift in Sources */ = {isa = PBXBuildFile; fileRef = C017709C2E980FB900F1A5AB /* EmailVerification.swift */; };
+		C017709F2E98107300F1A5AB /* EmailBanList.swift in Sources */ = {isa = PBXBuildFile; fileRef = C017709E2E98106200F1A5AB /* EmailBanList.swift */; };
+		C01770A12E9812F300F1A5AB /* UserAccessLevels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C01770A02E9812DD00F1A5AB /* UserAccessLevels.swift */; };
 		C02409B92E971630005F1E96 /* Logs.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02409B82E9715FF005F1E96 /* Logs.swift */; };
 		C0B991082E96C92B00C5B367 /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0B991072E96C92B00C5B367 /* User.swift */; };
 		C0B9910A2E96C94700C5B367 /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0B991092E96C94700C5B367 /* Session.swift */; };
@@ -42,6 +45,9 @@
 /* Begin PBXFileReference section */
 		C017707A2E9801BC00F1A5AB /* NewUser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewUser.swift; sourceTree = "<group>"; };
 		C017707C2E98022C00F1A5AB /* UserDirectory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDirectory.swift; sourceTree = "<group>"; };
+		C017709C2E980FB900F1A5AB /* EmailVerification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailVerification.swift; sourceTree = "<group>"; };
+		C017709E2E98106200F1A5AB /* EmailBanList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailBanList.swift; sourceTree = "<group>"; };
+		C01770A02E9812DD00F1A5AB /* UserAccessLevels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserAccessLevels.swift; sourceTree = "<group>"; };
 		C02409B82E9715FF005F1E96 /* Logs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logs.swift; sourceTree = "<group>"; };
 		C0B990DB2E96C55E00C5B367 /* NightGard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NightGard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0B990EA2E96C56000C5B367 /* NightGardTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NightGardTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -59,6 +65,11 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		C01770952E980B2B00F1A5AB /* SysopConsole */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SysopConsole;
+			sourceTree = "<group>";
+		};
 		C0B990DD2E96C55E00C5B367 /* NightGard */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = NightGard;
@@ -101,6 +112,57 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		C017707E2E9808DA00F1A5AB /* User */ = {
+			isa = PBXGroup;
+			children = (
+				C01770A02E9812DD00F1A5AB /* UserAccessLevels.swift */,
+				C017709E2E98106200F1A5AB /* EmailBanList.swift */,
+				C017709C2E980FB900F1A5AB /* EmailVerification.swift */,
+				C017707C2E98022C00F1A5AB /* UserDirectory.swift */,
+				C017707A2E9801BC00F1A5AB /* NewUser.swift */,
+				C0B991072E96C92B00C5B367 /* User.swift */,
+			);
+			path = User;
+			sourceTree = "<group>";
+		};
+		C017707F2E9808F500F1A5AB /* MenuSystem */ = {
+			isa = PBXGroup;
+			children = (
+				C0B9912D2E96E96A00C5B367 /* UniversalMCI.swift */,
+				C0B9912C2E96E95D00C5B367 /* Menus.swift */,
+			);
+			path = MenuSystem;
+			sourceTree = "<group>";
+		};
+		C01770802E98091600F1A5AB /* FileSystem */ = {
+			isa = PBXGroup;
+			children = (
+				C0B991292E96E91F00C5B367 /* Files.swift */,
+				C0B991282E96E90300C5B367 /* FileArea.swift */,
+			);
+			path = FileSystem;
+			sourceTree = "<group>";
+		};
+		C01770812E98093C00F1A5AB /* MessageSystems */ = {
+			isa = PBXGroup;
+			children = (
+				C0B991262E96E8DF00C5B367 /* Bullitins.swift */,
+				C0B9910D2E96C97900C5B367 /* Message.swift */,
+				C0B9910B2E96C95C00C5B367 /* MessageArea.swift */,
+			);
+			path = MessageSystems;
+			sourceTree = "<group>";
+		};
+		C01770822E98099400F1A5AB /* Systems */ = {
+			isa = PBXGroup;
+			children = (
+				C02409B82E9715FF005F1E96 /* Logs.swift */,
+				C0B9912A2E96E93400C5B367 /* SystemOperations.swift */,
+				C0B991092E96C94700C5B367 /* Session.swift */,
+			);
+			path = Systems;
+			sourceTree = "<group>";
+		};
 		C0B990D22E96C55E00C5B367 = {
 			isa = PBXGroup;
 			children = (
@@ -125,19 +187,12 @@
 		C0B991172E96CE8600C5B367 /* Modules */ = {
 			isa = PBXGroup;
 			children = (
-				C017707C2E98022C00F1A5AB /* UserDirectory.swift */,
-				C017707A2E9801BC00F1A5AB /* NewUser.swift */,
-				C02409B82E9715FF005F1E96 /* Logs.swift */,
-				C0B9912D2E96E96A00C5B367 /* UniversalMCI.swift */,
-				C0B9912C2E96E95D00C5B367 /* Menus.swift */,
-				C0B9912A2E96E93400C5B367 /* SystemOperations.swift */,
-				C0B991292E96E91F00C5B367 /* Files.swift */,
-				C0B991282E96E90300C5B367 /* FileArea.swift */,
-				C0B991262E96E8DF00C5B367 /* Bullitins.swift */,
-				C0B9910D2E96C97900C5B367 /* Message.swift */,
-				C0B9910B2E96C95C00C5B367 /* MessageArea.swift */,
-				C0B991092E96C94700C5B367 /* Session.swift */,
-				C0B991072E96C92B00C5B367 /* User.swift */,
+				C017707E2E9808DA00F1A5AB /* User */,
+				C01770822E98099400F1A5AB /* Systems */,
+				C017707F2E9808F500F1A5AB /* MenuSystem */,
+				C01770802E98091600F1A5AB /* FileSystem */,
+				C01770812E98093C00F1A5AB /* MessageSystems */,
+				C01770952E980B2B00F1A5AB /* SysopConsole */,
 			);
 			path = Modules;
 			sourceTree = "<group>";
@@ -158,6 +213,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
+				C01770952E980B2B00F1A5AB /* SysopConsole */,
 				C0B990DD2E96C55E00C5B367 /* NightGard */,
 			);
 			name = NightGard;
@@ -287,6 +343,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C0B9912F2E96FE3C00C5B367 /* UniversalMCI.swift in Sources */,
+				C017709F2E98107300F1A5AB /* EmailBanList.swift in Sources */,
 				C0B9912B2E96E94E00C5B367 /* SystemOperations.swift in Sources */,
 				C017707D2E98023700F1A5AB /* UserDirectory.swift in Sources */,
 				C0B991272E96E8EE00C5B367 /* Bullitins.swift in Sources */,
@@ -294,6 +351,8 @@
 				C0B991302E96FE4C00C5B367 /* Files.swift in Sources */,
 				C0B9910C2E96C95C00C5B367 /* MessageArea.swift in Sources */,
 				C0B9910A2E96C94700C5B367 /* Session.swift in Sources */,
+				C01770A12E9812F300F1A5AB /* UserAccessLevels.swift in Sources */,
+				C017709D2E980FC900F1A5AB /* EmailVerification.swift in Sources */,
 				C017707B2E9801CA00F1A5AB /* NewUser.swift in Sources */,
 				C0B991082E96C92B00C5B367 /* User.swift in Sources */,
 				C02409B92E971630005F1E96 /* Logs.swift in Sources */,

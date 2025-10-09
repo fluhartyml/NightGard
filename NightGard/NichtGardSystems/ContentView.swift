@@ -14,10 +14,11 @@ struct ContentView: View {
     
     @State private var boardName = "NightGard"
     @State private var systemStatus = "Waiting For Caller"
-    @State private var currentHotKeyCategory = "Users"
+    @State private var currentTab = "User"
     
     var body: some View {
         HStack(spacing: 0) {
+            // Main console area
             VStack {
                 VStack(spacing: 8) {
                     Text(boardName)
@@ -53,42 +54,46 @@ struct ContentView: View {
             .frame(maxWidth: .infinity)
             .background(Color.black)
             
+            // Tabbed sheets sidebar
             VStack(alignment: .leading, spacing: 0) {
-                Text(currentHotKeyCategory)
+                Text(currentTab)
                     .font(.headline)
                     .padding()
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(Color.gray.opacity(0.2))
                 
+                // Tab buttons
                 HStack(spacing: 0) {
-                    CategoryButton(title: "Users", isSelected: currentHotKeyCategory == "Users") {
-                        currentHotKeyCategory = "Users"
+                    TabButton(title: "User", isSelected: currentTab == "User") {
+                        currentTab = "User"
                     }
-                    CategoryButton(title: "System", isSelected: currentHotKeyCategory == "System") {
-                        currentHotKeyCategory = "System"
+                    TabButton(title: "All Users", isSelected: currentTab == "All Users") {
+                        currentTab = "All Users"
                     }
-                    CategoryButton(title: "Content", isSelected: currentHotKeyCategory == "Content") {
-                        currentHotKeyCategory = "Content"
+                    TabButton(title: "System", isSelected: currentTab == "System") {
+                        currentTab = "System"
+                    }
+                    TabButton(title: "Content", isSelected: currentTab == "Content") {
+                        currentTab = "Content"
                     }
                 }
                 
                 Divider()
                 
+                // Sheet content based on selected tab
                 ScrollView {
                     VStack(alignment: .leading, spacing: 8) {
-                        if currentHotKeyCategory == "Users" {
-                            HotKeyButton(title: "Edit User") { }
-                            HotKeyButton(title: "Modify Access Levels") { }
-                            HotKeyButton(title: "View User List") { }
-                            HotKeyButton(title: "Add New User") { }
-                        } else if currentHotKeyCategory == "System" {
-                            HotKeyButton(title: "View Logs") { }
-                            HotKeyButton(title: "System Config") { }
-                            HotKeyButton(title: "Statistics") { }
-                        } else if currentHotKeyCategory == "Content" {
-                            HotKeyButton(title: "Edit Bulletins") { }
-                            HotKeyButton(title: "Manage File Areas") { }
-                            HotKeyButton(title: "Message Areas") { }
+                        switch currentTab {
+                        case "User":
+                            UserSheet()
+                        case "All Users":
+                            UsersSheet()
+                        case "System":
+                            SystemSheet()
+                        case "Content":
+                            ContentSheet()
+                        default:
+                            EmptyView()
                         }
                     }
                     .padding()
@@ -106,7 +111,9 @@ struct ContentView: View {
     }
 }
 
-struct CategoryButton: View {
+// MARK: - Tab Button Component
+
+struct TabButton: View {
     let title: String
     let isSelected: Bool
     let action: () -> Void
@@ -123,7 +130,9 @@ struct CategoryButton: View {
     }
 }
 
-struct HotKeyButton: View {
+// MARK: - Sheet Button Component
+
+struct SheetButton: View {
     let title: String
     let action: () -> Void
     
