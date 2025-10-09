@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C017707B2E9801CA00F1A5AB /* NewUser.swift in Sources */ = {isa = PBXBuildFile; fileRef = C017707A2E9801BC00F1A5AB /* NewUser.swift */; };
+		C017707D2E98023700F1A5AB /* UserDirectory.swift in Sources */ = {isa = PBXBuildFile; fileRef = C017707C2E98022C00F1A5AB /* UserDirectory.swift */; };
 		C02409B92E971630005F1E96 /* Logs.swift in Sources */ = {isa = PBXBuildFile; fileRef = C02409B82E9715FF005F1E96 /* Logs.swift */; };
 		C0B991082E96C92B00C5B367 /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0B991072E96C92B00C5B367 /* User.swift */; };
 		C0B9910A2E96C94700C5B367 /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0B991092E96C94700C5B367 /* Session.swift */; };
@@ -38,6 +40,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		C017707A2E9801BC00F1A5AB /* NewUser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewUser.swift; sourceTree = "<group>"; };
+		C017707C2E98022C00F1A5AB /* UserDirectory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDirectory.swift; sourceTree = "<group>"; };
 		C02409B82E9715FF005F1E96 /* Logs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logs.swift; sourceTree = "<group>"; };
 		C0B990DB2E96C55E00C5B367 /* NightGard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NightGard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0B990EA2E96C56000C5B367 /* NightGardTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NightGardTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -121,6 +125,8 @@
 		C0B991172E96CE8600C5B367 /* Modules */ = {
 			isa = PBXGroup;
 			children = (
+				C017707C2E98022C00F1A5AB /* UserDirectory.swift */,
+				C017707A2E9801BC00F1A5AB /* NewUser.swift */,
 				C02409B82E9715FF005F1E96 /* Logs.swift */,
 				C0B9912D2E96E96A00C5B367 /* UniversalMCI.swift */,
 				C0B9912C2E96E95D00C5B367 /* Menus.swift */,
@@ -282,11 +288,13 @@
 			files = (
 				C0B9912F2E96FE3C00C5B367 /* UniversalMCI.swift in Sources */,
 				C0B9912B2E96E94E00C5B367 /* SystemOperations.swift in Sources */,
+				C017707D2E98023700F1A5AB /* UserDirectory.swift in Sources */,
 				C0B991272E96E8EE00C5B367 /* Bullitins.swift in Sources */,
 				C0B9912E2E96FDD200C5B367 /* Menus.swift in Sources */,
 				C0B991302E96FE4C00C5B367 /* Files.swift in Sources */,
 				C0B9910C2E96C95C00C5B367 /* MessageArea.swift in Sources */,
 				C0B9910A2E96C94700C5B367 /* Session.swift in Sources */,
+				C017707B2E9801CA00F1A5AB /* NewUser.swift in Sources */,
 				C0B991082E96C92B00C5B367 /* User.swift in Sources */,
 				C02409B92E971630005F1E96 /* Logs.swift in Sources */,
 				C0B9910E2E96C97900C5B367 /* Message.swift in Sources */,
