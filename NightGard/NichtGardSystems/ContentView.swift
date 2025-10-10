@@ -286,6 +286,7 @@ struct ContentView: View {
     
     private var collapsedIconsView: some View {
         VStack(spacing: 20) {
+            // Navigation icons
             ForEach(SheetCategory.allCases, id: \.self) { category in
                 IconButton(
                     category: category,
@@ -298,6 +299,35 @@ struct ContentView: View {
             }
             
             Spacer()
+            
+            // Home button (phone icon)
+            Divider()
+                .padding(.horizontal, 8)
+            
+            Button(action: {
+                withAnimation {
+                    selectedContent = nil
+                    sheetsExpanded = true
+                }
+            }) {
+                Image(systemName: "phone.connection.fill")
+                    .font(.system(size: 24))
+                    .foregroundColor(matrixGreen)
+                    .frame(width: 40, height: 40)
+                    .background(
+                        RoundedRectangle(cornerRadius: 8)
+                            .fill(selectedContent == nil ? matrixGreen.opacity(0.15) : Color.clear)
+                    )
+            }
+            .buttonStyle(.plain)
+            .onHover { hovering in
+                if hovering {
+                    NSCursor.pointingHand.push()
+                } else {
+                    NSCursor.pop()
+                }
+            }
+            .padding(.bottom, 12)
         }
         .padding(.vertical, 20)
         .background(Color(nsColor: .controlBackgroundColor))
