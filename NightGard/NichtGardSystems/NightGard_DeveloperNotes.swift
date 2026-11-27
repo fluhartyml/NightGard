@@ -110,4 +110,26 @@ NightGard Project-Specific Notes:
 - [2025 OCT 08 1126] (Claude) Pending decisions: Network transport (WebSocket vs Telnet), Terminal emulation (ANSI vs plain text)
 
 // Add new notes above this line. Keep newest entries at the top for quick scanning.
+
+// ============================================================================
+// MARK: - ABOUT THIS APP
+// ============================================================================
+//
+//  NightGard BBS
+//
+//  The board is open.
+//
+//  Engineered with Claude by Anthropic
+//
+//  Copyright (c) 2025 Michael Fluharty
+//  Licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+//  https://creativecommons.org/licenses/by-sa/4.0/
+//
+//  You are free to share and adapt this work under the following terms:
+//  - Attribution: Give appropriate credit, provide a link to the license
+//  - ShareAlike: Distribute contributions under the same license
+//
+//  Website: https://fluharty.me
+//  Contact: michael@fluharty.me
+//  Feedback and suggestions welcome!
 */
